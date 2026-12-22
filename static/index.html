@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olho na Rede — Monitoramento</title>
+  <!-- Fontes modernas (com fallback para fontes do sistema se estiver offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <!-- Fundo decorativo: grade holográfica + brilhos radiais -->
+  <div class="fundo" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="topo">
+      <div class="marca">
+        <!-- Logo: olho com anel de radar girando (SVG inline) -->
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle class="logo-anel" cx="32" cy="32" r="29" stroke-width="1.5" stroke-dasharray="10 7"/>
+            <circle cx="32" cy="32" r="22" stroke-width="1" opacity=".45"/>
+            <path d="M10 32c6-9 13.5-13.5 22-13.5S48 23 54 32c-6 9-13.5 13.5-22 13.5S16 41 10 32Z" stroke-width="2.4"/>
+            <circle cx="32" cy="32" r="7.5" stroke-width="2.4"/>
+            <circle class="logo-pupila" cx="32" cy="32" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Olho <span>na Rede</span></h1>
+          <p class="subtitulo">Monitoramento de infraestrutura em tempo real</p>
+        </div>
+      </div>
+      <div class="topo-status">
+        <div class="status-geral"><span id="dot-geral" class="dot"></span><span id="resumo">Carregando…</span></div>
+        <div class="relogio"><span id="relogio">--:--:--</span><small id="atualizado">atualizando…</small></div>
+      </div>
+    </header>
+
+    <!-- Painel de resumo: indicadores gerais da rede -->
+    <section class="kpis" id="kpis" aria-label="Resumo geral"></section>
+
+    <!-- Cadastro de equipamento -->
+    <section class="painel vidro">
+      <h2><span class="h2-icone">＋</span> Adicionar equipamento</h2>
+      <form id="form-host">
+        <input name="name" placeholder="Nome (ex.: Servidor de arquivos)" required>
+        <input name="address" placeholder="Endereço (ex.: 192.168.0.10 ou https://site.com)" required>
+        <select name="check_type" aria-label="Tipo de checagem">
+          <option value="ping">Ping</option>
+          <option value="http">HTTP</option>
+        </select>
+        <select name="device_type" aria-label="Tipo de equipamento">
+          <option value="roteador">Roteador</option>
+          <option value="switch">Switch</option>
+          <option value="computador">Computador</option>
+          <option value="servidor">Servidor</option>
+          <option value="outro" selected>Outro</option>
+        </select>
+        <button type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <!-- Cards dos equipamentos monitorados -->
+    <section>
+      <h2 class="titulo-secao">Equipamentos monitorados <small>clique num card para ver o detalhe completo</small></h2>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <div class="grade-inferior">
+      <!-- Gráfico principal do host selecionado -->
+      <section class="painel vidro grafico-painel">
+        <h2>Latência e temperatura — <span id="grafico-titulo">selecione um equipamento</span></h2>
+        <div class="grafico-caixa"><canvas id="grafico"></canvas></div>
+      </section>
+
+      <!-- Alertas recentes -->
+      <section class="painel vidro alertas-painel">
+        <h2>Alertas recentes</h2>
+        <ul id="alertas" class="alertas"></ul>
+      </section>
+    </div>
+
+    <footer>Olho na Rede · atualização automática a cada 10s · estatísticas das últimas 24h</footer>
+  </div>
+
+  <!-- Modal de detalhe do equipamento -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-fundo" data-fechar></div>
+    <div class="modal-caixa vidro" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button class="modal-fechar" data-fechar title="Fechar">✕</button>
+      <div id="modal-conteudo"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
